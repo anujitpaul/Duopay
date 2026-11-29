@@ -7,6 +7,9 @@ import { HistoryList, RefreshHistory } from '@/components/HistoryList'
 import { SendPanel } from '@/components/SendPanel'
 import { ReceivePanel } from '@/components/ReceivePanel'
 import { AssistantPanel } from '@/components/AssistantPanel'
+import { MerchantPanel } from '@/components/MerchantPanel'
+import { CheckoutPanel, InvalidCheckout } from '@/components/CheckoutPanel'
+import { parseCheckout, type CheckoutParse } from '@/lib/merchant'
 import type { SendDraft } from '@/lib/assistant'
 import { NETWORK_NAME } from '@/lib/network'
 
@@ -56,8 +59,14 @@ function History() {
 export default function App() {
   const [view, setView] = useState<View>('home')
   const [draft, setDraft] = useState<SendDraft>()
+  // A payment link opens straight into checkout.
+  const [checkout, setCheckout] = useState<CheckoutParse>(() => parseCheckout(window.location.search))
   // Normal navigation clears any assistant draft so a later visit to Send starts empty.
   const go = (next: View) => {
+    if (checkout.state !== 'none') {
+      window.history.replaceState(null, '', window.location.pathname)
+      setCheckout({ state: 'none' })
+    }
     setDraft(undefined)
     setView(next)
   }
@@ -69,19 +78,22 @@ export default function App() {
       <main className="mx-auto mt-6 w-full max-w-5xl px-4">
         <AnimatePresence mode="wait">
           <motion.div
-            key={view}
+            key={checkout.state === 'none' ? view : 'checkout'}
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
           >
-            {view === 'home' && <Home onNavigate={go} />}
-            {view === 'send' && <SendPanel key={draft?.id ?? 'manual'} draft={draft} />}
-            {view === 'receive' && <ReceivePanel />}
-            {view === 'history' && <History />}
-            {view === 'assistant' && (
+            {checkout.state === 'ok' && <CheckoutPanel checkout={checkout.checkout} onLeave={() => go('home')} />}
+            {checkout.state === 'invalid' && <InvalidCheckout reason={checkout.reason} onLeave={() => go('home')} />}
+            {checkout.state === 'none' && view === 'home' && <Home onNavigate={go} />}
+            {checkout.state === 'none' && view === 'send' && <SendPanel key={draft?.id ?? 'manual'} draft={draft} />}
+            {checkout.state === 'none' && view === 'receive' && <ReceivePanel />}
+            {checkout.state === 'none' && view === 'history' && <History />}
+            {checkout.state === 'none' && view === 'assistant' && (
               <AssistantPanel onNavigate={setView} onDraft={(next) => setDraft({ ...next, id: Date.now() })} />
             )}
+            {checkout.state === 'none' && view === 'merchant' && <MerchantPanel />}
           </motion.div>
         </AnimatePresence>
       </main>

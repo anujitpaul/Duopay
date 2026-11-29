@@ -7,7 +7,7 @@ import { NETWORK_NAME } from '@/lib/network'
 import { shortAddress } from '@/lib/format'
 import { useNetworkStatus } from '@/hooks/useNetworkStatus'
 
-export type View = 'home' | 'send' | 'receive' | 'history' | 'assistant'
+export type View = 'home' | 'send' | 'receive' | 'history' | 'assistant' | 'merchant'
 
 const TABS: { id: View; label: string }[] = [
   { id: 'home', label: 'Home' },
@@ -15,6 +15,7 @@ const TABS: { id: View; label: string }[] = [
   { id: 'receive', label: 'Receive' },
   { id: 'history', label: 'History' },
   { id: 'assistant', label: 'Assistant' },
+  { id: 'merchant', label: 'Merchant' },
 ]
 
 export function NetworkPill() {
@@ -73,12 +74,12 @@ function WalletButton() {
 
 function Tabs({ view, onChange, className = '' }: { view: View; onChange: (v: View) => void; className?: string }) {
   return (
-    <nav className={`card rounded-full p-1 ${className}`} aria-label="Primary">
-      <div className="flex items-center justify-between gap-1">
+    <nav className={`card overflow-x-auto rounded-full p-1 ${className}`} aria-label="Primary">
+      <div className="flex min-w-max items-center justify-between gap-1">
         {TABS.map((tab) => (
           <button
             key={tab.id}
-            className="tab flex-1 !px-2 text-[13px] md:flex-none md:!px-4 md:text-sm"
+            className="tab min-w-max flex-1 !px-3 text-[13px] lg:flex-none lg:!px-4 lg:text-sm"
             aria-current={view === tab.id ? 'page' : undefined}
             onClick={() => onChange(tab.id)}
           >
@@ -97,7 +98,7 @@ export function Header({ view, onChange }: { view: View; onChange: (v: View) => 
         <button onClick={() => onChange('home')} aria-label="Duopay home" className="rounded-xl">
           <Logo />
         </button>
-        <Tabs view={view} onChange={onChange} className="hidden md:block" />
+        <Tabs view={view} onChange={onChange} className="hidden lg:block" />
         <div className="flex items-center gap-2">
           <div className="hidden sm:block">
             <NetworkPill />
@@ -106,7 +107,7 @@ export function Header({ view, onChange }: { view: View; onChange: (v: View) => 
           <WalletButton />
         </div>
       </div>
-      <Tabs view={view} onChange={onChange} className="mt-4 md:hidden" />
+      <Tabs view={view} onChange={onChange} className="mt-4 lg:hidden" />
       <div className="mt-3 sm:hidden">
         <NetworkPill />
       </div>

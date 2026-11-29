@@ -40,7 +40,7 @@ function parseInput(value: string): { amount?: Amount; error?: string } {
   }
 }
 
-export function SendPanel({ draft }: { draft?: SendDraft }) {
+export function SendPanel({ draft, lock = false }: { draft?: SendDraft; lock?: boolean }) {
   const { address } = useAccount()
   const { isConnected, isWrongChain, isSwitching, switchToTarget } = useNetworkStatus()
   const client = usePublicClient({ chainId: TARGET_CHAIN_ID })
@@ -112,7 +112,7 @@ export function SendPanel({ draft }: { draft?: SendDraft }) {
 
   const closeSheet = (completed: boolean) => {
     setReviewing(false)
-    if (completed) {
+    if (completed && !lock) {
       setRecipient('')
       setAmountText('')
     }
@@ -120,7 +120,7 @@ export function SendPanel({ draft }: { draft?: SendDraft }) {
 
   return (
     <section className="card mx-auto w-full max-w-md rounded-3xl p-6" aria-label="Send USDC">
-      <h1 className="display text-2xl font-bold">Send USDC</h1>
+      <h1 className="display text-2xl font-bold">{lock ? 'Pay now' : 'Send USDC'}</h1>
       <p className="mt-1 text-sm" style={{ color: 'var(--muted)' }}>
         Payments settle on {NETWORK_NAME}.
       </p>
@@ -131,6 +131,7 @@ export function SendPanel({ draft }: { draft?: SendDraft }) {
       <div className="field inner mt-2 flex items-center gap-2 rounded-2xl px-4" style={{ minHeight: 52 }}>
         <input
           id="recipient"
+          readOnly={lock}
           value={recipient}
           onChange={(event) => setRecipient(event.target.value.trim())}
           placeholder="0x… wallet address"
@@ -140,9 +141,11 @@ export function SendPanel({ draft }: { draft?: SendDraft }) {
           className="mono w-full bg-transparent py-3 text-sm outline-none"
           aria-invalid={Boolean(recipientCheck.error)}
         />
-        <button className="icon-btn !size-9 shrink-0" onClick={() => void paste()} aria-label="Paste address" type="button">
-          <ClipboardPaste className="size-3.5" />
-        </button>
+        {!lock && (
+          <button className="icon-btn !size-9 shrink-0" onClick={() => void paste()} aria-label="Paste address" type="button">
+            <ClipboardPaste className="size-3.5" />
+          </button>
+        )}
       </div>
       {recipientCheck.error && (
         <p className="mt-2 text-xs" style={{ color: 'var(--danger)' }} role="alert">
@@ -157,6 +160,7 @@ export function SendPanel({ draft }: { draft?: SendDraft }) {
         <div className="flex items-center gap-3">
           <input
             id="amount"
+            readOnly={lock}
             inputMode="decimal"
             value={amountText}
             onChange={(event) => {
@@ -178,7 +182,7 @@ export function SendPanel({ draft }: { draft?: SendDraft }) {
             Available: {balanceLoading || !balance ? '…' : `${withGrouping(balance.toFixed(2))} USDC`}
           </span>
           <button
-            className="font-semibold disabled:opacity-40"
+            className={`font-semibold disabled:opacity-40 ${lock ? 'hidden' : ''}`}
             style={{ color: 'var(--accent-hover)' }}
             onClick={setMax}
             disabled={!balance || balance.isZero()}
@@ -209,7 +213,7 @@ export function SendPanel({ draft }: { draft?: SendDraft }) {
         </button>
       ) : (
         <button className="btn btn-primary mt-6 w-full" disabled={!ready} onClick={() => setReviewing(true)}>
-          <ArrowUpRight className="size-4" /> Review payment
+          <ArrowUpRight className="size-4" /> {lock ? 'Review and pay' : 'Review payment'}
         </button>
       )}
 
