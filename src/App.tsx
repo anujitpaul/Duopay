@@ -9,6 +9,7 @@ import { ReceivePanel } from '@/components/ReceivePanel'
 import { AssistantPanel } from '@/components/AssistantPanel'
 import { MerchantPanel } from '@/components/MerchantPanel'
 import { SplitterPanel } from '@/components/SplitterPanel'
+import { MarketplacePanel } from '@/components/MarketplacePanel'
 import { CheckoutPanel, InvalidCheckout } from '@/components/CheckoutPanel'
 import { parseCheckout, type CheckoutParse } from '@/lib/merchant'
 import type { SendDraft } from '@/lib/assistant'
@@ -96,6 +97,7 @@ export default function App() {
             )}
             {checkout.state === 'none' && view === 'merchant' && <MerchantPanel />}
             {checkout.state === 'none' && view === 'splitter' && <SplitterPanel />}
+            {checkout.state === 'none' && view === 'marketplace' && <MarketplacePanel />}
           </motion.div>
         </AnimatePresence>
       </main>

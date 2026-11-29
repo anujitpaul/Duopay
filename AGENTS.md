@@ -41,3 +41,8 @@ This is the **project memory** - what Arc Studio remembers about building this a
 bun install
 bun run dev
 ```
+
+## Escrow marketplace
+- Contract: contracts/DuopayEscrow.sol (no owner, no fees; constructor takes the USDC address). Reviewed (balanced), Slither run, compiled. Not deployed until the user asks.
+- After deploying, set VITE_ESCROW_ADDRESS in .env (printf >> .env), restart the dev server, and record the address here.
+- Regenerate src/lib/escrowAbi.ts from contracts/out/DuopayEscrow.sol/DuopayEscrow.json if the contract changes.
