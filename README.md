@@ -1,6 +1,6 @@
 # Duopay
 
-Send. Receive. Simple. Duopay is a minimal USDC payment app: send USDC, receive USDC with a QR code, see your verified transfer history, ask the built-in payment assistant for help, and get paid as a merchant with shareable payment links and QR codes. It currently runs on Arc Testnet.
+Send. Receive. Simple. Duopay is a minimal USDC payment app: send USDC, receive USDC with a QR code, see your verified transfer history, ask the built-in payment assistant for help, and get paid as a merchant with shareable payment links and QR codes, and split one payment between several recipients. It currently runs on Arc Testnet.
 
 Built with [Arc Studio](https://studio.arc.io)
 

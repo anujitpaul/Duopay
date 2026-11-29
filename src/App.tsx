@@ -8,6 +8,7 @@ import { SendPanel } from '@/components/SendPanel'
 import { ReceivePanel } from '@/components/ReceivePanel'
 import { AssistantPanel } from '@/components/AssistantPanel'
 import { MerchantPanel } from '@/components/MerchantPanel'
+import { SplitterPanel } from '@/components/SplitterPanel'
 import { CheckoutPanel, InvalidCheckout } from '@/components/CheckoutPanel'
 import { parseCheckout, type CheckoutParse } from '@/lib/merchant'
 import type { SendDraft } from '@/lib/assistant'
@@ -94,6 +95,7 @@ export default function App() {
               <AssistantPanel onNavigate={setView} onDraft={(next) => setDraft({ ...next, id: Date.now() })} />
             )}
             {checkout.state === 'none' && view === 'merchant' && <MerchantPanel />}
+            {checkout.state === 'none' && view === 'splitter' && <SplitterPanel />}
           </motion.div>
         </AnimatePresence>
       </main>
