@@ -4,7 +4,7 @@
  */
 
 import { http, createConfig } from 'wagmi'
-import { arcTestnet } from 'viem/chains'
+import { arbitrumSepolia, arcTestnet, baseSepolia, sepolia } from 'viem/chains'
 import { injected, walletConnect } from 'wagmi/connectors'
 import { registerChain } from './tracing'
 import { getChain } from './onchain-facts'
@@ -19,13 +19,19 @@ const walletConnectProjectId = import.meta.env.VITE_WALLETCONNECT_PROJECT_ID as 
 
 export const hasWalletConnect = Boolean(walletConnectProjectId)
 
+// Other testnets are only used by the USDC bridge. Everything else stays on Arc Testnet.
+const rpcFor = (id: number, fallback: string) => getChain(id)?.rpcUrls[0] ?? fallback
+
 export const config = createConfig({
-  chains: [arcTestnet],
+  chains: [arcTestnet, sepolia, baseSepolia, arbitrumSepolia],
   connectors: [
     injected(),
     ...(walletConnectProjectId ? [walletConnect({ projectId: walletConnectProjectId, showQrModal: false })] : []),
   ],
   transports: {
     [arcTestnet.id]: http(arcRpc),
+    [sepolia.id]: http(rpcFor(sepolia.id, sepolia.rpcUrls.default.http[0])),
+    [baseSepolia.id]: http(rpcFor(baseSepolia.id, baseSepolia.rpcUrls.default.http[0])),
+    [arbitrumSepolia.id]: http(rpcFor(arbitrumSepolia.id, arbitrumSepolia.rpcUrls.default.http[0])),
   },
 })

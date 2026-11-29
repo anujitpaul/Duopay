@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Suspense, lazy, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Header, type View } from '@/components/Header'
 import { NetworkBanner } from '@/components/NetworkBanner'
@@ -10,6 +10,9 @@ import { AssistantPanel } from '@/components/AssistantPanel'
 import { MerchantPanel } from '@/components/MerchantPanel'
 import { SplitterPanel } from '@/components/SplitterPanel'
 import { MarketplacePanel } from '@/components/MarketplacePanel'
+
+// The bridge SDK is large, so it only loads when the Bridge tab is opened.
+const BridgePanel = lazy(() => import('@/components/BridgePanel'))
 import { DashboardStats } from '@/components/DashboardStats'
 import { AttentionCard } from '@/components/AttentionCard'
 import { CheckoutPanel, InvalidCheckout } from '@/components/CheckoutPanel'
@@ -82,7 +85,7 @@ export default function App() {
   return (
     <div className="min-h-dvh pb-24">
       <Header view={view} onChange={go} />
-      <NetworkBanner />
+      {view !== 'bridge' && <NetworkBanner />}
       <main className="mx-auto mt-6 w-full max-w-5xl px-4">
         <AnimatePresence mode="wait">
           <motion.div
@@ -104,6 +107,11 @@ export default function App() {
             {checkout.state === 'none' && view === 'merchant' && <MerchantPanel />}
             {checkout.state === 'none' && view === 'splitter' && <SplitterPanel />}
             {checkout.state === 'none' && view === 'marketplace' && <MarketplacePanel />}
+            {checkout.state === 'none' && view === 'bridge' && (
+              <Suspense fallback={<div className="skeleton mx-auto h-96 w-full max-w-md !rounded-3xl" aria-busy="true" />}>
+                <BridgePanel />
+              </Suspense>
+            )}
           </motion.div>
         </AnimatePresence>
       </main>
