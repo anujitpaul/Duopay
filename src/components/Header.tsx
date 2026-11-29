@@ -7,7 +7,7 @@ import { NETWORK_NAME } from '@/lib/network'
 import { shortAddress } from '@/lib/format'
 import { useNetworkStatus } from '@/hooks/useNetworkStatus'
 
-export type View = 'home' | 'send' | 'receive' | 'history' | 'assistant' | 'merchant' | 'splitter' | 'marketplace' | 'bridge' | 'swap'
+export type View = 'home' | 'send' | 'receive' | 'history' | 'assistant' | 'merchant' | 'splitter' | 'marketplace' | 'bridge' | 'swap' | 'invoices'
 
 const TABS: { id: View; label: string }[] = [
   { id: 'home', label: 'Dashboard' },
@@ -20,6 +20,7 @@ const TABS: { id: View; label: string }[] = [
   { id: 'marketplace', label: 'Marketplace' },
   { id: 'bridge', label: 'Bridge' },
   { id: 'swap', label: 'Swap' },
+  { id: 'invoices', label: 'Invoices' },
 ]
 
 export function NetworkPill() {

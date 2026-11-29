@@ -10,6 +10,7 @@ import { AssistantPanel } from '@/components/AssistantPanel'
 import { MerchantPanel } from '@/components/MerchantPanel'
 import { SplitterPanel } from '@/components/SplitterPanel'
 import { MarketplacePanel } from '@/components/MarketplacePanel'
+import { InvoicesPanel } from '@/components/InvoicesPanel'
 
 // The bridge SDK is large, so it only loads when the Bridge tab is opened.
 const BridgePanel = lazy(() => import('@/components/BridgePanel'))
@@ -108,6 +109,7 @@ export default function App() {
             {checkout.state === 'none' && view === 'merchant' && <MerchantPanel />}
             {checkout.state === 'none' && view === 'splitter' && <SplitterPanel />}
             {checkout.state === 'none' && view === 'marketplace' && <MarketplacePanel />}
+            {checkout.state === 'none' && view === 'invoices' && <InvoicesPanel />}
             {checkout.state === 'none' && view === 'swap' && (
               <Suspense fallback={<div className="skeleton mx-auto h-96 w-full max-w-md !rounded-3xl" aria-busy="true" />}>
                 <SwapPanel />
