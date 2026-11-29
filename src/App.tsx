@@ -10,6 +10,8 @@ import { AssistantPanel } from '@/components/AssistantPanel'
 import { MerchantPanel } from '@/components/MerchantPanel'
 import { SplitterPanel } from '@/components/SplitterPanel'
 import { MarketplacePanel } from '@/components/MarketplacePanel'
+import { DashboardStats } from '@/components/DashboardStats'
+import { AttentionCard } from '@/components/AttentionCard'
 import { CheckoutPanel, InvalidCheckout } from '@/components/CheckoutPanel'
 import { parseCheckout, type CheckoutParse } from '@/lib/merchant'
 import type { SendDraft } from '@/lib/assistant'
@@ -26,7 +28,10 @@ function Home({ onNavigate }: { onNavigate: (v: View) => void }) {
           </p>
         </div>
         <BalanceCard onNavigate={onNavigate} />
+        <AttentionCard onNavigate={onNavigate} />
       </div>
+      <div className="grid gap-4">
+      <DashboardStats />
       <section className="card rounded-3xl p-5 sm:p-6" aria-label="Recent transactions">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="display text-lg font-semibold">Recent activity</h2>
@@ -39,6 +44,7 @@ function Home({ onNavigate }: { onNavigate: (v: View) => void }) {
         </div>
         <HistoryList limit={4} />
       </section>
+      </div>
     </div>
   )
 }

@@ -10,7 +10,7 @@ import { useNetworkStatus } from '@/hooks/useNetworkStatus'
 export type View = 'home' | 'send' | 'receive' | 'history' | 'assistant' | 'merchant' | 'splitter' | 'marketplace'
 
 const TABS: { id: View; label: string }[] = [
-  { id: 'home', label: 'Home' },
+  { id: 'home', label: 'Dashboard' },
   { id: 'send', label: 'Send' },
   { id: 'receive', label: 'Receive' },
   { id: 'history', label: 'History' },
