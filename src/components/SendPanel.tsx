@@ -8,6 +8,7 @@ import { ArrowUpRight, ClipboardPaste, Info } from 'lucide-react'
 import { Amount, AmountError, gasTokenDecimalsFor, gasTokenToUsdc, parseAmount, usdcDecimalsFor } from '@/onchain-money'
 import { NETWORK_NAME, TARGET_CHAIN_ID, USDC_ADDRESS } from '@/lib/network'
 import { withGrouping } from '@/lib/format'
+import type { SendDraft } from '@/lib/assistant'
 import { useUsdcBalance } from '@/hooks/useUsdcBalance'
 import { useNetworkStatus } from '@/hooks/useNetworkStatus'
 import { ConfirmSheet } from './ConfirmSheet'
@@ -39,14 +40,14 @@ function parseInput(value: string): { amount?: Amount; error?: string } {
   }
 }
 
-export function SendPanel() {
+export function SendPanel({ draft }: { draft?: SendDraft }) {
   const { address } = useAccount()
   const { isConnected, isWrongChain, isSwitching, switchToTarget } = useNetworkStatus()
   const client = usePublicClient({ chainId: TARGET_CHAIN_ID })
   const { amount: balance, isLoading: balanceLoading } = useUsdcBalance()
 
-  const [recipient, setRecipient] = useState('')
-  const [amountText, setAmountText] = useState('')
+  const [recipient, setRecipient] = useState(draft?.recipient ?? '')
+  const [amountText, setAmountText] = useState(draft?.amount ?? '')
   const [reviewing, setReviewing] = useState(false)
 
   const recipientCheck = validateRecipient(recipient, address)

@@ -7,13 +7,14 @@ import { NETWORK_NAME } from '@/lib/network'
 import { shortAddress } from '@/lib/format'
 import { useNetworkStatus } from '@/hooks/useNetworkStatus'
 
-export type View = 'home' | 'send' | 'receive' | 'history'
+export type View = 'home' | 'send' | 'receive' | 'history' | 'assistant'
 
 const TABS: { id: View; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'send', label: 'Send' },
   { id: 'receive', label: 'Receive' },
   { id: 'history', label: 'History' },
+  { id: 'assistant', label: 'Assistant' },
 ]
 
 export function NetworkPill() {
@@ -77,7 +78,7 @@ function Tabs({ view, onChange, className = '' }: { view: View; onChange: (v: Vi
         {TABS.map((tab) => (
           <button
             key={tab.id}
-            className="tab flex-1 md:flex-none"
+            className="tab flex-1 !px-2 text-[13px] md:flex-none md:!px-4 md:text-sm"
             aria-current={view === tab.id ? 'page' : undefined}
             onClick={() => onChange(tab.id)}
           >

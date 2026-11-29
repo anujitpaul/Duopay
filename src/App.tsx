@@ -6,6 +6,8 @@ import { BalanceCard } from '@/components/BalanceCard'
 import { HistoryList, RefreshHistory } from '@/components/HistoryList'
 import { SendPanel } from '@/components/SendPanel'
 import { ReceivePanel } from '@/components/ReceivePanel'
+import { AssistantPanel } from '@/components/AssistantPanel'
+import type { SendDraft } from '@/lib/assistant'
 import { NETWORK_NAME } from '@/lib/network'
 
 function Home({ onNavigate }: { onNavigate: (v: View) => void }) {
@@ -53,10 +55,16 @@ function History() {
 
 export default function App() {
   const [view, setView] = useState<View>('home')
+  const [draft, setDraft] = useState<SendDraft>()
+  // Normal navigation clears any assistant draft so a later visit to Send starts empty.
+  const go = (next: View) => {
+    setDraft(undefined)
+    setView(next)
+  }
 
   return (
     <div className="min-h-dvh pb-24">
-      <Header view={view} onChange={setView} />
+      <Header view={view} onChange={go} />
       <NetworkBanner />
       <main className="mx-auto mt-6 w-full max-w-5xl px-4">
         <AnimatePresence mode="wait">
@@ -67,10 +75,13 @@ export default function App() {
             exit={{ opacity: 0, y: -6 }}
             transition={{ duration: 0.18 }}
           >
-            {view === 'home' && <Home onNavigate={setView} />}
-            {view === 'send' && <SendPanel />}
+            {view === 'home' && <Home onNavigate={go} />}
+            {view === 'send' && <SendPanel key={draft?.id ?? 'manual'} draft={draft} />}
             {view === 'receive' && <ReceivePanel />}
             {view === 'history' && <History />}
+            {view === 'assistant' && (
+              <AssistantPanel onNavigate={setView} onDraft={(next) => setDraft({ ...next, id: Date.now() })} />
+            )}
           </motion.div>
         </AnimatePresence>
       </main>
