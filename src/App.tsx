@@ -13,6 +13,7 @@ import { MarketplacePanel } from '@/components/MarketplacePanel'
 
 // The bridge SDK is large, so it only loads when the Bridge tab is opened.
 const BridgePanel = lazy(() => import('@/components/BridgePanel'))
+const SwapPanel = lazy(() => import('@/components/SwapPanel'))
 import { DashboardStats } from '@/components/DashboardStats'
 import { AttentionCard } from '@/components/AttentionCard'
 import { CheckoutPanel, InvalidCheckout } from '@/components/CheckoutPanel'
@@ -107,6 +108,11 @@ export default function App() {
             {checkout.state === 'none' && view === 'merchant' && <MerchantPanel />}
             {checkout.state === 'none' && view === 'splitter' && <SplitterPanel />}
             {checkout.state === 'none' && view === 'marketplace' && <MarketplacePanel />}
+            {checkout.state === 'none' && view === 'swap' && (
+              <Suspense fallback={<div className="skeleton mx-auto h-96 w-full max-w-md !rounded-3xl" aria-busy="true" />}>
+                <SwapPanel />
+              </Suspense>
+            )}
             {checkout.state === 'none' && view === 'bridge' && (
               <Suspense fallback={<div className="skeleton mx-auto h-96 w-full max-w-md !rounded-3xl" aria-busy="true" />}>
                 <BridgePanel />
