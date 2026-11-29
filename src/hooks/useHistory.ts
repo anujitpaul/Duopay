@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { useAccount, usePublicClient } from 'wagmi'
 import { useQuery } from '@tanstack/react-query'
 import { erc20Abi, getAddress, parseEventLogs, type PublicClient } from 'viem'
-import { Amount, usdcDecimalsFor } from '@/onchain-money'
+import { Amount, gasTokenDecimalsFor, usdcDecimalsFor } from '@/onchain-money'
 import { EXPLORER_BASE, TARGET_CHAIN_ID, USDC_ADDRESS } from '@/lib/network'
 import { useUsdcBalance } from './useUsdcBalance'
 
@@ -37,6 +37,8 @@ export class HistoryError extends Error {
 }
 
 const PAGE_SIZE = 15
+// Arc's system emitter for native USDC Transfer logs (docs.arc.io, EVM differences).
+const SYSTEM_EMITTER = '0xfffffffffffffffffffffffffffffffffffffffe'
 
 type Verified = { state: 'ok'; item: HistoryItem } | { state: 'invalid' } | { state: 'error' }
 
@@ -50,13 +52,14 @@ async function verify(client: PublicClient, me: `0x${string}`, row: ExplorerTran
     const to = getAddress(row.to.hash)
     const value = BigInt(row.total.value ?? '0')
     const logs = parseEventLogs({ abi: erc20Abi, eventName: 'Transfer', logs: receipt.logs })
-    const match = logs.find(
-      (log) =>
-        log.address.toLowerCase() === USDC_ADDRESS.toLowerCase() &&
-        log.args.from === from &&
-        log.args.to === to &&
-        log.args.value === value,
-    )
+    // Arc logs USDC movements from a system emitter in the 18-decimal native view; the
+    // ERC-20 contract itself would log the 6-decimal view. Accept either, never anything else.
+    const nativeValue = Amount.fromRaw(value, usdcDecimalsFor(TARGET_CHAIN_ID)).toDecimals(gasTokenDecimalsFor(TARGET_CHAIN_ID)).raw
+    const match = logs.find((log) => {
+      const emitter = log.address.toLowerCase()
+      const expected = emitter === SYSTEM_EMITTER ? nativeValue : emitter === USDC_ADDRESS.toLowerCase() ? value : undefined
+      return expected !== undefined && log.args.from === from && log.args.to === to && log.args.value === expected
+    })
     if (!match) return { state: 'invalid' }
 
     const received = to === me && from !== me

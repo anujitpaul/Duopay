@@ -6,8 +6,7 @@ import { BalanceCard } from '@/components/BalanceCard'
 import { HistoryList, RefreshHistory } from '@/components/HistoryList'
 import { SendPanel } from '@/components/SendPanel'
 import { ReceivePanel } from '@/components/ReceivePanel'
-import { IS_TESTNET, NETWORK_NAME } from '@/lib/network'
-import { useNetworkStatus } from '@/hooks/useNetworkStatus'
+import { NETWORK_NAME } from '@/lib/network'
 
 function Home({ onNavigate }: { onNavigate: (v: View) => void }) {
   return (
@@ -54,24 +53,11 @@ function History() {
 
 export default function App() {
   const [view, setView] = useState<View>('home')
-  const { isConnected } = useNetworkStatus()
 
   return (
     <div className="min-h-dvh pb-24">
       <Header view={view} onChange={setView} />
       <NetworkBanner />
-      {IS_TESTNET && (
-        <div className="mx-auto mt-4 w-full max-w-5xl px-4">
-          <p className="rounded-xl px-4 py-2 text-xs font-medium" style={{ background: 'var(--surface-muted)', color: 'var(--muted)' }}>
-            You are on {NETWORK_NAME}. Test USDC has no real value.{' '}
-            {isConnected && (
-              <a href="https://faucet.circle.com" target="_blank" rel="noopener noreferrer" className="font-semibold underline">
-                Get test USDC
-              </a>
-            )}
-          </p>
-        </div>
-      )}
       <main className="mx-auto mt-6 w-full max-w-5xl px-4">
         <AnimatePresence mode="wait">
           <motion.div
