@@ -139,7 +139,7 @@ export function MarketplacePanel() {
         </div>
         <div className="card flex rounded-full p-1" role="tablist" aria-label="Marketplace sections">
           {TABS.map((entry) => (
-            <button key={entry.id} role="tab" className="tab !min-h-9 !px-4" aria-current={tab === entry.id ? 'page' : undefined} onClick={() => setTab(entry.id)}>
+            <button key={entry.id} role="tab" className="tab max-lg:!min-h-11 !min-h-9 !px-4" aria-current={tab === entry.id ? 'page' : undefined} onClick={() => setTab(entry.id)}>
               {entry.label}
             </button>
           ))}

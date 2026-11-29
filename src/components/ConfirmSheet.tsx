@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
+import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
 import { useWaitForTransactionReceipt, useWriteContract } from 'wagmi'
 import { useQueryClient } from '@tanstack/react-query'
@@ -88,7 +89,7 @@ export function ConfirmSheet({ recipient, amount, fee, onClose }: Props) {
     if (!busy) onClose(phase === 'success')
   }
 
-  return (
+  return createPortal(
     <motion.div
       className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
       initial={{ opacity: 0 }}
@@ -101,7 +102,7 @@ export function ConfirmSheet({ recipient, amount, fee, onClose }: Props) {
     >
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
       <motion.section
-        className="card relative w-full max-w-md overflow-hidden rounded-t-3xl sm:rounded-3xl"
+        className="card sheet-panel relative w-full max-w-md overflow-hidden rounded-t-3xl sm:rounded-3xl"
         style={{ background: 'var(--surface-strong)' }}
         initial={{ y: 40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -109,7 +110,8 @@ export function ConfirmSheet({ recipient, amount, fee, onClose }: Props) {
         transition={{ type: 'spring', stiffness: 380, damping: 34 }}
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="px-6 pb-7 pt-6">
+        <div className="flex min-h-0 flex-1 flex-col">
+          <div className="sheet-body px-5 pt-6 sm:px-6">
           <div className="mb-5 text-center">
             {phase === 'success' ? (
               <CheckCircle2 className="mx-auto mb-3 size-12" style={{ color: 'var(--success)' }} />
@@ -133,7 +135,7 @@ export function ConfirmSheet({ recipient, amount, fee, onClose }: Props) {
                         ? 'Confirming on Arc'
                         : 'You are sending'}
             </p>
-            <p className="display mt-1 text-4xl font-bold tabular-nums">
+            <p className="display mt-1 text-[clamp(1.75rem,9vw,2.25rem)] font-bold tabular-nums">
               {withGrouping(amount.toString())} <span className="text-lg font-medium" style={{ color: 'var(--subtle)' }}>USDC</span>
             </p>
           </div>
@@ -182,7 +184,8 @@ export function ConfirmSheet({ recipient, amount, fee, onClose }: Props) {
             </p>
           )}
 
-          <div className="mt-6 grid gap-3">
+          </div>
+          <div className="sheet-footer grid gap-3 px-5 pt-4 sm:px-6">
             {phase === 'review' && (
               <>
                 <button
@@ -223,5 +226,5 @@ export function ConfirmSheet({ recipient, amount, fee, onClose }: Props) {
         </div>
       </motion.section>
     </motion.div>
-  )
+  , document.body)
 }

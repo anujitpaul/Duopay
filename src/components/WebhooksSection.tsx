@@ -195,10 +195,10 @@ export function WebhooksSection({ merchant }: { merchant: string }) {
                 <p className="font-semibold">Save your signing secret now. It is shown only once.</p>
                 <p className="mono mt-2 break-all">{reveal.secret}</p>
                 <div className="mt-3 flex gap-2">
-                  <button className="btn btn-ghost !min-h-9 !px-3.5 text-xs" onClick={() => void copySecret()}>
+                  <button className="btn btn-ghost max-lg:!min-h-11 !min-h-9 !px-3.5 text-xs" onClick={() => void copySecret()}>
                     {copied ? <Check className="size-3.5" /> : <Copy className="size-3.5" />} {copied ? 'Copied' : 'Copy secret'}
                   </button>
-                  <button className="btn !min-h-9 !px-3.5 text-xs" onClick={() => setReveal(undefined)}>
+                  <button className="btn max-lg:!min-h-11 !min-h-9 !px-3.5 text-xs" onClick={() => setReveal(undefined)}>
                     I saved it
                   </button>
                 </div>
@@ -213,10 +213,10 @@ export function WebhooksSection({ merchant }: { merchant: string }) {
                     Secret {endpoint.secretPreview} · added {iso(endpoint.createdAt)}
                   </p>
                   <div className="mt-2 flex gap-2">
-                    <button className="btn btn-ghost !min-h-9 !px-3.5 text-xs" onClick={() => test.mutate(endpoint.id)} disabled={test.isPending}>
+                    <button className="btn btn-ghost max-lg:!min-h-11 !min-h-9 !px-3.5 text-xs" onClick={() => test.mutate(endpoint.id)} disabled={test.isPending}>
                       <Send className="size-3.5" /> Send test
                     </button>
-                    <button className="btn !min-h-9 !px-3.5 text-xs" style={{ color: 'var(--danger)' }} onClick={() => remove.mutate(endpoint.id)} disabled={remove.isPending}>
+                    <button className="btn max-lg:!min-h-11 !min-h-9 !px-3.5 text-xs" style={{ color: 'var(--danger)' }} onClick={() => remove.mutate(endpoint.id)} disabled={remove.isPending}>
                       <Trash2 className="size-3.5" /> Remove
                     </button>
                   </div>

@@ -98,7 +98,7 @@ export function ReceivePanel() {
         </div>
 
         <div className="mt-4 grid grid-cols-2 gap-3">
-          <button className="btn btn-primary" onClick={() => void copy()}>
+          <button className="btn btn-primary whitespace-nowrap !px-3" onClick={() => void copy()}>
             {copied ? <Check className="size-4" /> : <Copy className="size-4" />} {copied ? 'Copied' : 'Copy address'}
           </button>
           <button className="btn btn-ghost" onClick={() => void share()}>
@@ -138,7 +138,7 @@ export function ReceivePanel() {
                   href={addressUrl(USDC_ADDRESS)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mono inline-flex items-center gap-1 text-xs font-semibold"
+                  className="mono -my-2 inline-flex min-h-11 items-center gap-1 text-xs font-semibold"
                   style={{ color: 'var(--accent-hover)' }}
                   title={USDC_ADDRESS}
                 >

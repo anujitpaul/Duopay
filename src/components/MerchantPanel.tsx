@@ -117,7 +117,7 @@ function Merchant({ merchant }: { merchant: string }) {
       <section className="card rounded-3xl p-5 sm:p-6" aria-label="Payment requests">
         <div className="mb-1 flex items-center justify-between">
           <h2 className="display text-lg font-semibold">Payment requests</h2>
-          <button className="icon-btn !size-9" onClick={() => void history.refetch()} disabled={history.isFetching} aria-label="Refresh payment status">
+          <button className="icon-btn" onClick={() => void history.refetch()} disabled={history.isFetching} aria-label="Refresh payment status">
             <RefreshCw className={`size-3.5 ${history.isFetching ? 'animate-spin' : ''}`} />
           </button>
         </div>

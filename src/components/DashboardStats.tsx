@@ -54,7 +54,7 @@ export function DashboardStats() {
     <section aria-label="Activity overview" className="grid gap-3">
       <div className="grid grid-cols-2 gap-3">
         <Tile label="Received" value={`+${usdc(stats.receivedRaw)}`} sub={`${stats.receivedCount} transfers`} icon={<ArrowDownLeft className="size-4" />} tone="success" />
-        <Tile label="Sent" value={`−${usdc(stats.sentRaw)}`} sub={`${stats.sentCount} transfers`} icon={<ArrowUpRight className="size-4" />} tone="ink" />
+        <Tile label="Sent" value={stats.sentRaw > 0n ? `−${usdc(stats.sentRaw)}` : usdc(stats.sentRaw)} sub={`${stats.sentCount} transfers`} icon={<ArrowUpRight className="size-4" />} tone="ink" />
       </div>
 
       <div className="card rounded-3xl p-5">

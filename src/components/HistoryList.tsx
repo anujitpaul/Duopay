@@ -28,7 +28,7 @@ function Row({ item }: { item: HistoryItem }) {
               href={addressUrl(item.counterparty)}
               target="_blank"
               rel="noopener noreferrer"
-              className="mono underline-offset-2 hover:underline"
+              className="mono -my-2.5 inline-flex min-h-11 items-center underline-offset-2 hover:underline"
               title={item.counterparty}
             >
               {received ? 'From' : 'To'} {shortAddress(item.counterparty)}
@@ -51,7 +51,7 @@ function Row({ item }: { item: HistoryItem }) {
           href={txUrl(item.hash)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-semibold"
+          className="-my-2.5 inline-flex min-h-11 items-center gap-1 font-semibold"
           style={{ color: 'var(--accent-hover)' }}
         >
           View on Arc Explorer <ExternalLink className="size-3" />
@@ -121,7 +121,7 @@ export function RefreshHistory() {
   const query = useHistory()
   if (!isConnected) return null
   return (
-    <button className="icon-btn !size-9" onClick={() => void query.refetch()} aria-label="Refresh history" disabled={query.isFetching}>
+    <button className="icon-btn" onClick={() => void query.refetch()} aria-label="Refresh history" disabled={query.isFetching}>
       <RefreshCw className={`size-3.5 ${query.isFetching ? 'animate-spin' : ''}`} />
     </button>
   )

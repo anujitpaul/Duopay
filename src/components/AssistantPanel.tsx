@@ -174,7 +174,7 @@ export function AssistantPanel({ onNavigate, onDraft }: { onNavigate: (v: View) 
               {message.text}
             </div>
             {message.action && (
-              <button className="btn btn-ghost mt-2 !min-h-9 !px-3.5 text-xs" onClick={() => runAction(message.action as Action)}>
+              <button className="btn btn-ghost mt-2 max-lg:!min-h-11 !min-h-9 !px-3.5 text-xs" onClick={() => runAction(message.action as Action)}>
                 {message.action.label}
               </button>
             )}
@@ -187,7 +187,7 @@ export function AssistantPanel({ onNavigate, onDraft }: { onNavigate: (v: View) 
         {SUGGESTIONS.map((suggestion) => (
           <button
             key={suggestion}
-            className="rounded-full px-3 py-1.5 text-xs font-semibold"
+            className="min-h-11 rounded-full px-3.5 py-1.5 text-xs font-semibold"
             style={{ background: 'var(--surface-muted)', border: '1px solid var(--border)', color: 'var(--ink-2)' }}
             onClick={() => (suggestion.endsWith('…') ? setInput('Send 1 USDC to ') : ask(suggestion))}
           >
@@ -206,7 +206,7 @@ export function AssistantPanel({ onNavigate, onDraft }: { onNavigate: (v: View) 
           spellCheck={false}
           className="w-full bg-transparent py-3 text-sm outline-none"
         />
-        <button type="submit" className="icon-btn !size-10 shrink-0" disabled={!input.trim()} aria-label="Send message">
+        <button type="submit" className="icon-btn shrink-0" disabled={!input.trim()} aria-label="Send message">
           <ArrowUp className="size-4" />
         </button>
       </form>

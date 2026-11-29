@@ -142,7 +142,7 @@ export function SendPanel({ draft, lock = false }: { draft?: SendDraft; lock?: b
           aria-invalid={Boolean(recipientCheck.error)}
         />
         {!lock && (
-          <button className="icon-btn !size-9 shrink-0" onClick={() => void paste()} aria-label="Paste address" type="button">
+          <button className="icon-btn shrink-0" onClick={() => void paste()} aria-label="Paste address" type="button">
             <ClipboardPaste className="size-3.5" />
           </button>
         )}
@@ -182,7 +182,7 @@ export function SendPanel({ draft, lock = false }: { draft?: SendDraft; lock?: b
             Available: {balanceLoading || !balance ? '…' : `${withGrouping(balance.toFixed(2))} USDC`}
           </span>
           <button
-            className={`font-semibold disabled:opacity-40 ${lock ? 'hidden' : ''}`}
+            className={`-my-3 min-h-11 min-w-11 pl-3 text-right font-semibold disabled:opacity-40 ${lock ? 'hidden' : ''}`}
             style={{ color: 'var(--accent-hover)' }}
             onClick={setMax}
             disabled={!balance || balance.isZero()}

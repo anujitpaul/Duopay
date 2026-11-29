@@ -110,17 +110,19 @@ export function InvoiceForm({ existing, onCreate, onCancel }: { existing: Invoic
       </p>
       <ul className="mt-2 space-y-2">
         {items.map((item, index) => (
-          <li key={index} className="grid grid-cols-[1fr_4.5rem_6rem_auto] items-center gap-2">
+          <li key={index} className="grid grid-cols-[1fr_1fr_auto] items-center gap-2 border-b pb-3 sm:grid-cols-[1fr_4.5rem_6rem_auto] sm:border-0 sm:pb-0" style={{ borderColor: 'var(--border)' }}>
+            <div className="col-span-3 sm:col-span-1">
             <Field>
               <input value={item.description} onChange={(e) => patch(index, { description: e.target.value })} maxLength={120} placeholder="Description" aria-label={`Item ${index + 1} description`} className="w-full bg-transparent py-3 text-sm outline-none" />
             </Field>
+            </div>
             <Field>
-              <input inputMode="decimal" value={item.qty} onChange={(e) => /^\d{0,6}(\.\d{0,2})?$/.test(e.target.value) && patch(index, { qty: e.target.value })} aria-label={`Item ${index + 1} quantity`} className="w-full bg-transparent py-3 text-right text-sm tabular-nums outline-none" />
+              <input inputMode="decimal" value={item.qty} onChange={(e) => /^\d{0,6}(\.\d{0,2})?$/.test(e.target.value) && patch(index, { qty: e.target.value })} placeholder="Qty" aria-label={`Item ${index + 1} quantity`} className="w-full bg-transparent py-3 text-right text-sm tabular-nums outline-none" />
             </Field>
             <Field>
               <input inputMode="decimal" value={item.unit} onChange={(e) => /^\d*\.?\d*$/.test(e.target.value) && patch(index, { unit: e.target.value })} placeholder="Price" aria-label={`Item ${index + 1} unit price`} className="w-full bg-transparent py-3 text-right text-sm tabular-nums outline-none" />
             </Field>
-            <button type="button" className="icon-btn !size-10" disabled={items.length === 1} onClick={() => setItems((current) => current.filter((_, i) => i !== index))} aria-label={`Remove item ${index + 1}`}>
+            <button type="button" className="icon-btn" disabled={items.length === 1} onClick={() => setItems((current) => current.filter((_, i) => i !== index))} aria-label={`Remove item ${index + 1}`}>
               <Trash2 className="size-4" />
             </button>
           </li>

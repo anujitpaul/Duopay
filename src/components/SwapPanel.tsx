@@ -206,7 +206,7 @@ export default function SwapPanel() {
             Balance: {fmt(balanceIn)} {tokenIn}
           </span>
           <button
-            className="font-semibold disabled:opacity-40"
+            className="-my-3 min-h-11 min-w-11 pl-3 text-right font-semibold disabled:opacity-40"
             style={{ color: 'var(--accent-hover)' }}
             disabled={balanceIn === undefined || balanceIn === 0n || running}
             onClick={() => {
@@ -226,7 +226,7 @@ export default function SwapPanel() {
       )}
 
       <div className="my-2 flex justify-center">
-        <button className="icon-btn !size-9" onClick={flip} disabled={running} aria-label="Reverse the swap direction">
+        <button className="icon-btn" onClick={flip} disabled={running} aria-label="Reverse the swap direction">
           <ArrowDownUp className="size-4" />
         </button>
       </div>
@@ -254,7 +254,7 @@ export default function SwapPanel() {
         </span>
         <div className="card flex rounded-full p-1" role="group" aria-label="Slippage tolerance">
           {SLIPPAGE_OPTIONS.map((option) => (
-            <button key={option.bps} className="tab !min-h-8 !px-3 text-xs" aria-current={slippage === option.bps ? 'page' : undefined} onClick={() => setSlippage(option.bps)} disabled={running}>
+            <button key={option.bps} className="tab max-lg:!min-h-11 !min-h-9 !px-3 text-xs" aria-current={slippage === option.bps ? 'page' : undefined} onClick={() => setSlippage(option.bps)} disabled={running}>
               {option.label}
             </button>
           ))}

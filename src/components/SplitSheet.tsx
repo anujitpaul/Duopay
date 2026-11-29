@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { motion } from 'framer-motion'
 import { usePublicClient, useWriteContract } from 'wagmi'
 import { useQueryClient } from '@tanstack/react-query'
@@ -126,7 +127,7 @@ export function SplitSheet({ transfers, total, onClose }: { transfers: SplitTran
     if (!running) onClose(allPaid)
   }
 
-  return (
+  return createPortal(
     <motion.div
       className="fixed inset-0 z-50 flex items-end justify-center sm:items-center"
       initial={{ opacity: 0 }}
@@ -139,7 +140,7 @@ export function SplitSheet({ transfers, total, onClose }: { transfers: SplitTran
     >
       <div className="absolute inset-0 bg-black/40 backdrop-blur-sm" />
       <motion.section
-        className="card relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-3xl sm:rounded-3xl"
+        className="card sheet-panel relative w-full max-w-md overflow-hidden rounded-t-3xl sm:rounded-3xl"
         style={{ background: 'var(--surface-strong)' }}
         initial={{ y: 40, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -147,11 +148,12 @@ export function SplitSheet({ transfers, total, onClose }: { transfers: SplitTran
         transition={{ type: 'spring', stiffness: 380, damping: 34 }}
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="px-6 pb-7 pt-6">
+        <div className="flex min-h-0 flex-1 flex-col">
+          <div className="sheet-body px-5 pt-6 sm:px-6">
           <p className="text-center text-xs font-semibold uppercase" style={{ color: 'var(--muted)', letterSpacing: '0.08em' }}>
             {allPaid ? 'Split complete' : started ? `${paid} of ${rows.length} paid` : 'You are splitting'}
           </p>
-          <p className="display mt-1 text-center text-4xl font-bold tabular-nums">
+          <p className="display mt-1 text-center text-[clamp(1.75rem,9vw,2.25rem)] font-bold tabular-nums">
             {withGrouping(total.toString())} <span className="text-lg font-medium" style={{ color: 'var(--subtle)' }}>USDC</span>
           </p>
           <p className="mt-1 text-center text-xs" style={{ color: 'var(--muted)' }}>
@@ -206,7 +208,8 @@ export function SplitSheet({ transfers, total, onClose }: { transfers: SplitTran
             ))}
           </ul>
 
-          <div className="mt-6 grid gap-3">
+          </div>
+          <div className="sheet-footer grid gap-3 px-5 pt-4 sm:px-6">
             {!allPaid && hasWork && (
               <button className="btn btn-primary w-full" onClick={() => void run()} disabled={running}>
                 {running ? (
@@ -227,5 +230,5 @@ export function SplitSheet({ transfers, total, onClose }: { transfers: SplitTran
         </div>
       </motion.section>
     </motion.div>
-  )
+  , document.body)
 }

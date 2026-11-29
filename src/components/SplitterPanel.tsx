@@ -165,7 +165,7 @@ export function SplitterPanel() {
           {(['equal', 'percent'] as const).map((option) => (
             <button
               key={option}
-              className="tab !min-h-8 !px-3 text-xs"
+              className="tab max-lg:!min-h-11 !min-h-9 !px-3 text-xs"
               aria-current={mode === option ? 'page' : undefined}
               onClick={() => {
                 setMode(option)
@@ -211,7 +211,7 @@ export function SplitterPanel() {
                   </span>
                 </div>
               )}
-              <button className="icon-btn !size-10 shrink-0" onClick={() => removeRecipient(entry.key)} disabled={entries.length <= 2} aria-label={`Remove recipient ${i + 1}`}>
+              <button className="icon-btn shrink-0" onClick={() => removeRecipient(entry.key)} disabled={entries.length <= 2} aria-label={`Remove recipient ${i + 1}`}>
                 <Trash2 className="size-4" />
               </button>
             </div>

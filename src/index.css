@@ -61,6 +61,61 @@
 
 html {
   background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+/* Nothing may ever push the page sideways. Wide content scrolls inside its own container. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+#root {
+  max-width: 100vw;
+}
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+h1,
+h2,
+h3,
+p,
+dd,
+dt,
+li {
+  overflow-wrap: anywhere;
+}
+
+/* 16px inputs stop iOS Safari from zooming the page when a field is focused. */
+input,
+textarea,
+select {
+  font-size: 16px;
+  max-width: 100%;
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  input,
+  textarea,
+  select {
+    font-size: inherit;
+  }
+}
+input,
+textarea,
+button,
+select {
+  font-family: inherit;
+}
+button,
+[role='button'],
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 body {
@@ -179,6 +234,91 @@ body {
   color: var(--ink);
 }
 
+/* Container-sized text: the big balance scales with its card, not the screen. */
+.cq {
+  container-type: inline-size;
+}
+.balance-figure {
+  font-size: clamp(1.6rem, 11.5cqw, 3.75rem);
+  line-height: 1.1;
+}
+
+/* Sidebar and drawer navigation. */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  border-radius: 0.875rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+.nav-item:hover {
+  color: var(--ink);
+  background: var(--surface-muted);
+}
+.nav-item[aria-current='page'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+.nav-item:focus-visible,
+.bottom-item:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Bottom bar on phones. */
+.bottom-item {
+  display: flex;
+  min-height: 60px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.25rem 0;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--subtle);
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.bottom-item[aria-current='page'] {
+  color: var(--ink);
+}
+.bottom-item[aria-current='page'] svg {
+  color: var(--accent-hover);
+}
+
+/* Wide content (tables, code) scrolls inside its own box instead of the page. */
+.scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+/* Bottom sheets and modals: never taller than the screen, footer always reachable. */
+.sheet-panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 1rem);
+}
+.sheet-body {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sheet-footer {
+  flex: 0 0 auto;
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
 .skeleton {
   border-radius: 0.5rem;
   background: linear-gradient(90deg, var(--surface-muted), var(--surface-strong), var(--surface-muted));
@@ -218,5 +358,21 @@ body {
   }
   .no-print {
     display: none !important;
+  }
+}
+
+/* Icons inside buttons never squash when the label is long. */
+.btn > svg,
+.nav-item > svg,
+.tab > svg {
+  flex-shrink: 0;
+}
+
+/* Low-powered phones: skip the expensive blur and keep transitions short. */
+@media (max-width: 767px) {
+  .card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--surface-strong);
   }
 }

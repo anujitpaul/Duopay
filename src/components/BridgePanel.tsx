@@ -210,7 +210,7 @@ export default function BridgePanel() {
       </div>
 
       <div className="my-2 flex justify-center">
-        <button className="icon-btn !size-9" onClick={flip} disabled={running} aria-label="Swap source and destination">
+        <button className="icon-btn" onClick={flip} disabled={running} aria-label="Swap source and destination">
           <ArrowDownUp className="size-4" />
         </button>
       </div>
@@ -249,7 +249,7 @@ export default function BridgePanel() {
             {chainName(from.id)} balance: {balance === undefined ? '…' : `${withGrouping(Amount.fromRaw(balance, 6).toFixed(2))} USDC`}
           </span>
           <button
-            className="font-semibold disabled:opacity-40"
+            className="-my-3 min-h-11 min-w-11 pl-3 text-right font-semibold disabled:opacity-40"
             style={{ color: 'var(--accent-hover)' }}
             disabled={balance === undefined || balance === 0n || running}
             onClick={() => {

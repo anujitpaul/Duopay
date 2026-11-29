@@ -114,16 +114,16 @@ export function RequestCard({ merchant, request, paidBy, onRemove }: Props) {
       )}
 
       <div className="mt-3 flex flex-wrap gap-2">
-        <button className="btn btn-ghost !min-h-9 !px-3.5 text-xs" onClick={() => void copy()} disabled={!link}>
+        <button className="btn btn-ghost max-lg:!min-h-11 !min-h-9 !px-3.5 text-xs" onClick={() => void copy()} disabled={!link}>
           <Copy className="size-3.5" /> Copy link
         </button>
-        <button className="btn btn-ghost !min-h-9 !px-3.5 text-xs" onClick={() => void share()} disabled={!link}>
+        <button className="btn btn-ghost max-lg:!min-h-11 !min-h-9 !px-3.5 text-xs" onClick={() => void share()} disabled={!link}>
           <Share2 className="size-3.5" /> Share
         </button>
-        <button className="btn btn-ghost !min-h-9 !px-3.5 text-xs" onClick={() => setShowQr((value) => !value)} disabled={!link}>
+        <button className="btn btn-ghost max-lg:!min-h-11 !min-h-9 !px-3.5 text-xs" onClick={() => setShowQr((value) => !value)} disabled={!link}>
           <QrCode className="size-3.5" /> {showQr ? 'Hide QR' : 'QR code'}
         </button>
-        <button className="btn !min-h-9 !px-3.5 text-xs" style={{ color: 'var(--danger)' }} onClick={() => onRemove(request.id)}>
+        <button className="btn max-lg:!min-h-11 !min-h-9 !px-3.5 text-xs" style={{ color: 'var(--danger)' }} onClick={() => onRemove(request.id)}>
           <Trash2 className="size-3.5" /> Remove
         </button>
       </div>

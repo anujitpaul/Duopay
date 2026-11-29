@@ -57,7 +57,7 @@ export function CheckoutPanel({ checkout, onLeave }: { checkout: Checkout; onLea
 
       <SendPanel lock draft={{ id: 0, recipient: checkout.to, amount: checkout.amount }} />
 
-      <button className="text-center text-sm font-semibold" style={{ color: 'var(--accent-hover)' }} onClick={onLeave}>
+      <button className="min-h-11 text-center text-sm font-semibold" style={{ color: 'var(--accent-hover)' }} onClick={onLeave}>
         Open Duopay wallet
       </button>
     </div>
