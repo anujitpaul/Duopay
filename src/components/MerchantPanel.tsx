@@ -9,6 +9,7 @@ import { NETWORK_NAME, TARGET_CHAIN_ID } from '@/lib/network'
 import { shortAddress } from '@/lib/format'
 import { ConnectPrompt } from './ConnectPrompt'
 import { RequestCard } from './RequestCard'
+import { WebhooksSection } from './WebhooksSection'
 
 function Merchant({ merchant }: { merchant: string }) {
   const [requests, setRequests] = useState<PaymentRequest[]>(() => loadRequests(merchant))
@@ -147,6 +148,7 @@ function Merchant({ merchant }: { merchant: string }) {
           </ul>
         )}
       </section>
+      <WebhooksSection merchant={merchant} />
     </div>
   )
 }
